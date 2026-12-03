@@ -47267,3 +47267,55 @@ Call log:
 2026-12-02 20:00:58,899 [WARNING] 錯誤報告已儲存: etf_holdings\2026-12-02_errors.xlsx
 2026-12-02 20:00:58,899 [INFO] 最後更新時間已儲存: etf_holdings\last_update.txt
 2026-12-02 20:00:58,900 [INFO] 程式結束
+2026-12-03 20:00:03,960 [INFO] 開始抓取主動式 ETF 完整持股明細
+2026-12-03 20:00:07,121 [INFO] 嘗試使用 channel='msedge' 啟動 Microsoft Edge
+2026-12-03 20:00:07,597 [INFO] 開始抓取完整持股: 00981A https://www.etfinfo.tw/etf/00981A/holdings
+2026-12-03 20:00:10,671 [ERROR] 00981A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:10,689 [INFO] 開始抓取完整持股: 00991A https://www.etfinfo.tw/etf/00991A/holdings
+2026-12-03 20:00:14,369 [ERROR] 00991A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:14,371 [INFO] 開始抓取完整持股: 00980A https://www.etfinfo.tw/etf/00980A/holdings
+2026-12-03 20:00:17,005 [ERROR] 00980A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:17,005 [INFO] 開始抓取完整持股: 00982A https://www.etfinfo.tw/etf/00982A/holdings
+2026-12-03 20:00:20,712 [ERROR] 00982A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:20,720 [INFO] 開始抓取完整持股: 00403A https://www.etfinfo.tw/etf/00403A/holdings
+2026-12-03 20:00:24,069 [INFO] 00403A 第 1 頁抓到 15 筆
+2026-12-03 20:00:24,325 [INFO] 00403A 沒有下一頁，翻頁結束
+2026-12-03 20:00:24,509 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:24,526 [INFO] 00403A 完整抓取完成，去重後共 15 筆
+2026-12-03 20:00:24,528 [WARNING] 00403A 抓到 15 筆，低於預期至少 40 筆，可能仍未抓完整，請檢查網站是否改版、需要登入，或分頁按鈕結構有變。
+2026-12-03 20:00:25,499 [INFO] 00403A Excel 已儲存: etf_holdings\2026-12-03_00403A_full_holdings.xlsx
+2026-12-03 20:00:25,563 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:25,594 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:25,666 [INFO] 00403A 已完成每日異動比較，有異動 45 筆，基準檔案：etf_holdings\2026-11-27_00403A_full_holdings.xlsx
+2026-12-03 20:00:25,667 [INFO] 開始抓取完整持股: 00985A https://www.etfinfo.tw/etf/00985A/holdings
+2026-12-03 20:00:28,564 [ERROR] 00985A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:28,564 [INFO] 開始抓取完整持股: 00992A https://www.etfinfo.tw/etf/00992A/holdings
+2026-12-03 20:00:32,819 [ERROR] 00992A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:32,819 [INFO] 開始抓取完整持股: 00990A https://www.etfinfo.tw/etf/00990A/holdings
+2026-12-03 20:00:36,963 [ERROR] 00990A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:36,963 [INFO] 開始抓取完整持股: 00405A https://www.etfinfo.tw/etf/00405A/holdings
+2026-12-03 20:00:41,069 [ERROR] 00405A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:41,069 [INFO] 開始抓取完整持股: 00407A https://www.etfinfo.tw/etf/00407A/holdings
+2026-12-03 20:00:45,339 [ERROR] 00407A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:45,340 [INFO] 開始抓取完整持股: 00993A https://www.etfinfo.tw/etf/00993A/holdings
+2026-12-03 20:00:50,068 [INFO] 00993A 第 1 頁抓到 15 筆
+2026-12-03 20:00:50,275 [INFO] 00993A 沒有下一頁，翻頁結束
+2026-12-03 20:00:50,432 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:50,466 [INFO] 00993A 完整抓取完成，去重後共 15 筆
+2026-12-03 20:00:50,467 [WARNING] 00993A 抓到 15 筆，低於預期至少 40 筆，可能仍未抓完整，請檢查網站是否改版、需要登入，或分頁按鈕結構有變。
+2026-12-03 20:00:50,563 [INFO] 00993A Excel 已儲存: etf_holdings\2026-12-03_00993A_full_holdings.xlsx
+2026-12-03 20:00:50,629 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:50,658 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:50,713 [INFO] 00993A 已完成每日異動比較，有異動 8 筆，基準檔案：etf_holdings\2026-12-02_00993A_full_holdings.xlsx
+2026-12-03 20:00:50,713 [INFO] 開始抓取完整持股: 00400A https://www.etfinfo.tw/etf/00400A/holdings
+2026-12-03 20:00:54,124 [ERROR] 00400A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-03 20:00:55,953 [INFO] 合併完整持股檔已儲存: etf_holdings\2026-12-03_active_etf_full_holdings_all.xlsx
+2026-12-03 20:00:56,025 [INFO] 每日異動 Excel 已儲存: etf_holdings\2026-12-03_daily_changes_changed_only.xlsx
+2026-12-03 20:00:56,175 [INFO] 共同每日異動股票共 3 檔
+2026-12-03 20:00:56,175 [INFO] 共同每日異動 Excel 已儲存: etf_holdings\2026-12-03_common_daily_changes_min2.xlsx
+2026-12-03 20:00:56,175 [INFO] 共同每日異動 Summary 已儲存: etf_holdings\2026-12-03_common_daily_changes_summary.xlsx
+2026-12-03 20:00:56,200 [INFO] 欄位判斷結果：股票代碼欄=代號 ↕名稱, 股票名稱欄=None, 權重欄=權重 ↓, 股數欄=股數 ↕
+2026-12-03 20:00:56,207 [WARNING] 指定 ETF 沒有找到全部共同持股。
+2026-12-03 20:00:56,261 [WARNING] 錯誤報告已儲存: etf_holdings\2026-12-03_errors.xlsx
+2026-12-03 20:00:56,262 [INFO] 最後更新時間已儲存: etf_holdings\last_update.txt
+2026-12-03 20:00:56,262 [INFO] 程式結束

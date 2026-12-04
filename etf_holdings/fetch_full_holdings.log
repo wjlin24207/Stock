@@ -47319,3 +47319,36 @@ Call log:
 2026-12-03 20:00:56,261 [WARNING] 錯誤報告已儲存: etf_holdings\2026-12-03_errors.xlsx
 2026-12-03 20:00:56,262 [INFO] 最後更新時間已儲存: etf_holdings\last_update.txt
 2026-12-03 20:00:56,262 [INFO] 程式結束
+2026-12-04 20:00:04,081 [INFO] 開始抓取主動式 ETF 完整持股明細
+2026-12-04 20:00:07,295 [INFO] 嘗試使用 channel='msedge' 啟動 Microsoft Edge
+2026-12-04 20:00:07,766 [INFO] 開始抓取完整持股: 00981A https://www.etfinfo.tw/etf/00981A/holdings
+2026-12-04 20:00:11,235 [ERROR] 00981A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:11,256 [INFO] 開始抓取完整持股: 00991A https://www.etfinfo.tw/etf/00991A/holdings
+2026-12-04 20:00:14,610 [ERROR] 00991A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:14,611 [INFO] 開始抓取完整持股: 00980A https://www.etfinfo.tw/etf/00980A/holdings
+2026-12-04 20:00:18,244 [ERROR] 00980A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:18,244 [INFO] 開始抓取完整持股: 00982A https://www.etfinfo.tw/etf/00982A/holdings
+2026-12-04 20:00:22,000 [ERROR] 00982A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:22,010 [INFO] 開始抓取完整持股: 00403A https://www.etfinfo.tw/etf/00403A/holdings
+2026-12-04 20:00:25,463 [ERROR] 00403A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:25,463 [INFO] 開始抓取完整持股: 00985A https://www.etfinfo.tw/etf/00985A/holdings
+2026-12-04 20:00:29,326 [ERROR] 00985A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:29,327 [INFO] 開始抓取完整持股: 00992A https://www.etfinfo.tw/etf/00992A/holdings
+2026-12-04 20:00:32,163 [ERROR] 00992A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:32,165 [INFO] 開始抓取完整持股: 00990A https://www.etfinfo.tw/etf/00990A/holdings
+2026-12-04 20:00:36,623 [ERROR] 00990A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:36,634 [INFO] 開始抓取完整持股: 00405A https://www.etfinfo.tw/etf/00405A/holdings
+2026-12-04 20:00:40,706 [ERROR] 00405A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:40,708 [INFO] 開始抓取完整持股: 00407A https://www.etfinfo.tw/etf/00407A/holdings
+2026-12-04 20:00:44,950 [ERROR] 00407A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:44,950 [INFO] 開始抓取完整持股: 00993A https://www.etfinfo.tw/etf/00993A/holdings
+2026-12-04 20:00:49,334 [ERROR] 00993A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:49,334 [INFO] 開始抓取完整持股: 00400A https://www.etfinfo.tw/etf/00400A/holdings
+2026-12-04 20:00:52,838 [ERROR] 00400A 抓取失敗: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+2026-12-04 20:00:54,803 [WARNING] 沒有任何 ETF 成功抓取，未產生合併檔案
+2026-12-04 20:00:54,803 [WARNING] 沒有產生每日異動檔案，代表沒有異動或找不到前一份持股檔。
+2026-12-04 20:00:54,804 [WARNING] 沒有找到至少 2 檔 ETF 同時異動的股票。
+2026-12-04 20:00:54,805 [WARNING] 指定 ETF 沒有找到全部共同持股。
+2026-12-04 20:00:55,626 [WARNING] 錯誤報告已儲存: etf_holdings\2026-12-04_errors.xlsx
+2026-12-04 20:00:55,628 [INFO] 最後更新時間已儲存: etf_holdings\last_update.txt
+2026-12-04 20:00:55,629 [INFO] 程式結束

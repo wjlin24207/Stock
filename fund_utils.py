@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""MoneyDJ 基金資料工具：以表格方式呈現 6 檔基金最新淨值。"""
+"""MoneyDJ 基金資料工具：以表格方式呈現基金最新淨值。"""
 
+import html
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -60,38 +61,54 @@ def _change_number(value):
     if not match:
         return None
     number = float(match.group())
-    if any(mark in value for mark in ("▼", "▽")) and number > 0:
+    if any(mark in value for mark in ("▼", "▽", "－")) and number > 0:
         number = -number
     return number
 
 
 def _normalize_change(value):
-    """將 MoneyDJ 的方向符號轉成數值正負號。"""
+    """將漲跌與漲跌幅統一加上方向符號：漲為 +、跌為 -（含括號內百分比）。"""
     value = _clean_text(value)
     if not value or value == "N/A":
         return "N/A"
 
-    is_down = any(mark in value for mark in ("▼", "▽", "下跌"))
-    is_up = any(mark in value for mark in ("▲", "△", "上漲"))
+    has_down_mark = any(mark in value for mark in ("▼", "▽", "下跌", "－"))
+    has_up_mark = any(mark in value for mark in ("▲", "△", "上漲"))
 
     cleaned = value
     for mark in ("▼", "▽", "▲", "△", "下跌", "上漲"):
         cleaned = cleaned.replace(mark, "")
+    cleaned = cleaned.replace("－", "-")
     cleaned = _clean_text(cleaned)
 
-    # 同時處理漲跌值及括號內百分比。
+    first_match = re.search(r"[+-]?\d+(?:\.\d+)?", cleaned.replace(",", ""))
+    if not first_match:
+        return cleaned
+
+    first_num = float(first_match.group())
+    if first_num == 0 and not has_down_mark and not has_up_mark:
+        direction = 0
+    elif has_down_mark or first_num < 0:
+        direction = -1
+    elif has_up_mark or first_num > 0:
+        direction = 1
+    else:
+        direction = 0
+
+    # 同時處理漲跌值及括號內百分比（例如 +13.5100 (+4.25%) 或 -0.1093 (-1.40%)）。
     def replace_number(match):
         number_text = match.group(0)
+        unsigned_text = number_text.lstrip("+-")
         try:
-            number = float(number_text)
+            number = float(unsigned_text.replace(",", ""))
         except ValueError:
             return number_text
 
-        if is_down:
-            return f"-{number_text.lstrip('+-')}" if number != 0 else number_text.lstrip('+-')
-        if is_up:
-            return number_text.lstrip('+-')
-        return number_text
+        if number == 0 or direction == 0:
+            return unsigned_text
+        if direction < 0:
+            return f"-{unsigned_text}"
+        return f"+{unsigned_text}"
 
     return re.sub(r"(?<![\d.])[+-]?\d+(?:\.\d+)?", replace_number, cleaned)
 
@@ -190,7 +207,7 @@ def fetch_moneydj_fund(name, url):
             "_漲跌數值": _change_number(change),
         }
 
-    except Exception as error:
+    except Exception:
         return {
             "基金名稱": name,
             "最新淨值": "N/A",
@@ -202,30 +219,29 @@ def fetch_moneydj_fund(name, url):
 
 
 @st.cache_data(ttl=1800, show_spinner=False)
-def fetch_all_funds():
+def fetch_all_funds(funds_items: tuple[tuple[str, str], ...] | None = None):
     """平行讀取全部基金，回傳 DataFrame，快取 30 分鐘。"""
+    funds_dict = dict(funds_items) if funds_items is not None else FUNDS
     results_by_name = {}
 
-    with ThreadPoolExecutor(max_workers=min(6, len(FUNDS))) as executor:
+    with ThreadPoolExecutor(max_workers=min(6, max(1, len(funds_dict)))) as executor:
         futures = {
             executor.submit(fetch_moneydj_fund, name, url): name
-            for name, url in FUNDS.items()
+            for name, url in funds_dict.items()
         }
         for future in as_completed(futures):
             name = futures[future]
             results_by_name[name] = future.result()
 
     # 維持 FUNDS 原始排序。
-    rows = [results_by_name[name] for name in FUNDS]
+    rows = [results_by_name[name] for name in funds_dict]
     return pd.DataFrame(rows)
 
 
 def render_fund_table():
     """在 Streamlit 頁面顯示基金表格，基金名稱可直接點擊 MoneyDJ。"""
-    import html
-
     with st.spinner("正在更新基金淨值…"):
-        dataframe = fetch_all_funds()
+        dataframe = fetch_all_funds(tuple(FUNDS.items()))
 
     rows_html = []
     for _, row in dataframe.iterrows():
